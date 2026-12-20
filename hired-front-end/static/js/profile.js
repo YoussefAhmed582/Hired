@@ -91,6 +91,7 @@ createApp({
                     currentUser = await AuthModel.getProfile();
                     localStorage.setItem('user', JSON.stringify(currentUser));
                 } catch (error) {
+                    console.error('Failed to refresh profile:', error);
                     if (error.message === 'Session expired') {
                         AuthModel.logout();
                         return;
@@ -112,10 +113,12 @@ createApp({
                         status: app.status
                     })).reverse();
                 } catch (e) {
+                    console.error('Failed to load applications:', e);
                     this.applications = [];
                 }
 
             } catch (error) {
+                console.error(error);
             } finally {
                 this.loading = false;
             }
@@ -187,6 +190,7 @@ createApp({
                         this.showSuccessNotification = true;
                         setTimeout(() => { this.showSuccessNotification = false; }, 3000);
                     } catch (error) {
+                        console.error('Failed to upload photo:', error);
                         this.errorMessage = error.message || 'Failed to upload photo.';
                         this.showErrorNotification = true;
                         setTimeout(() => { this.showErrorNotification = false; }, 3000);
@@ -210,6 +214,7 @@ createApp({
                 this.showSuccessNotification = true;
                 setTimeout(() => { this.showSuccessNotification = false; }, 3000);
             } catch (error) {
+                console.error('Failed to remove photo:', error);
                 this.errorMessage = error.message || 'Failed to remove photo.';
                 this.showErrorNotification = true;
                 setTimeout(() => { this.showErrorNotification = false; }, 3000);
@@ -246,6 +251,7 @@ createApp({
                 this.showSuccessNotification = true;
                 setTimeout(() => { this.showSuccessNotification = false; }, 3000);
             } catch (error) {
+                console.error('Failed to upload CV:', error);
                 this.errorMessage = error.message || 'Failed to upload CV.';
                 this.showErrorNotification = true;
                 setTimeout(() => { this.showErrorNotification = false; }, 3000);
@@ -279,6 +285,7 @@ createApp({
                 this.showSuccessNotification = true;
                 setTimeout(() => { this.showSuccessNotification = false; }, 3000);
             } catch (error) {
+                console.error('Failed to remove CV:', error);
                 this.errorMessage = error.message || 'Failed to remove CV.';
                 this.showErrorNotification = true;
                 setTimeout(() => { this.showErrorNotification = false; }, 3000);
@@ -317,6 +324,7 @@ createApp({
                 this.showSuccessNotification = true;
                 setTimeout(() => { this.showSuccessNotification = false; }, 3000);
             } catch (error) {
+                console.error('Failed to save profile:', error);
                 this.errorMessage = error.message || 'Failed to save profile.';
                 this.showErrorNotification = true;
                 setTimeout(() => { this.showErrorNotification = false; }, 3000);

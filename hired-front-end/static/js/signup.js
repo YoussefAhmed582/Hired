@@ -39,6 +39,8 @@ createApp({
             }
 
             try {
+                console.log("Attempting signup for:", this.email, "as", this.role);
+
                 // Call AuthModel with role and company
                 const data = await AuthModel.signup(
                     this.email,
@@ -59,6 +61,7 @@ createApp({
                 }
 
             } catch (error) {
+                console.error(error);
                 this.errorMessage = error.message || "Something went wrong during signup.";
                 this.isLoading = false;
             }

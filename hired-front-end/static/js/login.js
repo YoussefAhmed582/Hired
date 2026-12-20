@@ -7,8 +7,7 @@ createApp({
             password: '',
             rememberMe: false,
             isLoading: false,
-            errorMessage: null,
-            showRecoveryHelp: false
+            errorMessage: null
         }
     },
 
@@ -37,6 +36,8 @@ createApp({
             }
 
             try {
+                console.log("Attempting login for:", this.email);
+
                 // Call AuthModel (which calls /api/auth/login)
                 const data = await AuthModel.login(this.email, this.password);
 
@@ -51,6 +52,7 @@ createApp({
                 }
 
             } catch (error) {
+                console.error(error);
                 this.errorMessage = error.message || "Invalid email or password.";
                 this.isLoading = false;
             }

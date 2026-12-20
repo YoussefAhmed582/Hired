@@ -14,8 +14,10 @@ createApp({
             // --- DROPDOWN STATE ---
             categoryOpen: false,
             typeOpen: false,
-            // MR-07: the same category list the browse filters use
-            categories: JOB_CATEGORIES,
+            categories: [
+                'Development', 'Design', 'Marketing', 'Finance',
+                'Engineering', 'Sales', 'Healthcare'
+            ],
             jobTypes: ['On-site', 'Remote', 'Hybrid'],
 
             // Post/Edit Job Form Data
@@ -78,6 +80,7 @@ createApp({
                 currentUser = await AuthModel.getProfile();
                 localStorage.setItem('user', JSON.stringify(currentUser));
             } catch (error) {
+                console.error('Failed to refresh profile:', error);
                 AuthModel.logout();
                 return;
             }
@@ -156,7 +159,7 @@ createApp({
                     this.myJobs = [];
                 }
             } catch (err) {
-                showToast('Could not load your job listings. Please refresh the page.', 'error');
+                console.error("Failed to load jobs", err);
             }
         },
 
@@ -273,8 +276,8 @@ createApp({
                 setTimeout(() => { this.showSuccess = false; }, 3000);
 
             } catch (error) {
-                // MR-08: non-blocking feedback instead of window.alert
-                showToast("Could not save the job: " + error.message, 'error');
+                console.error(error);
+                alert("Error: " + error.message);
             } finally {
                 this.isSubmitting = false;
             }
@@ -324,6 +327,7 @@ createApp({
                             };
                         });
                     } catch (e) {
+                        console.error(`Failed to load applications for job ${job.id}:`, e);
                         return [];
                     }
                 });
@@ -331,8 +335,8 @@ createApp({
                 const allApplicationsArrays = await Promise.all(allApplicationsPromises);
                 this.applications = allApplicationsArrays.flat().reverse();
             } catch (err) {
+                console.error("Failed to load applications", err);
                 this.applications = [];
-                showToast('Could not load applications. Please refresh the page.', 'error');
             }
         },
 
@@ -343,7 +347,8 @@ createApp({
                 app.status = normalizedStatus;
                 app.statusLabel = this.formatStatus(normalizedStatus);
             } catch (err) {
-                showToast('Failed to update status. Please try again.', 'error');
+                console.error('Failed to update application status:', err);
+                alert('Failed to update status. Please try again.');
             }
         },
 
@@ -367,14 +372,21 @@ createApp({
         async deleteJob() {
             if (!this.jobToDelete) return;
             try {
-                // Uses the shared model so a 204 No Content answer is handled once, not per page
-                await JobModel.delete(this.jobToDelete);
-                this.successMessage = "Job deleted successfully";
-                this.showSuccess = true;
-                this.myJobs = this.myJobs.filter(j => j.id !== this.jobToDelete);
-                await this.loadRealApplications();
+                const response = await fetch(`/api/jobs/${this.jobToDelete}`, {
+                    method: 'DELETE'
+                });
+
+                if (response.ok) {
+                    this.successMessage = "Job deleted successfully";
+                    this.showSuccess = true;
+                    this.myJobs = this.myJobs.filter(j => j.id !== this.jobToDelete);
+                    await this.loadRealApplications();
+                } else {
+                    alert("Failed to delete job.");
+                }
             } catch (err) {
-                showToast(err.message || "Failed to delete job.", 'error');
+                console.error(err);
+                alert("Error connecting to server.");
             } finally {
                 this.showDeleteModal = false;
                 this.jobToDelete = null;

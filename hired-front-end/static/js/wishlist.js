@@ -37,7 +37,7 @@ createApp({
                 this.savedJobs = allJobs.filter(job => wishlistIds.includes(String(job.id)));
 
             } catch (error) {
-                showToast('Could not load your wishlist. Please refresh the page.', 'error');
+                console.error("Error loading wishlist:", error);
             } finally {
                 this.isLoading = false;
             }
@@ -98,7 +98,7 @@ createApp({
                 this.closeModal();
                 setTimeout(() => { this.showSuccessNotification = false; }, 3000);
             } catch (error) {
-                showToast(error.message || 'Failed to submit application.', 'error');
+                alert(error.message || 'Failed to submit application.');
             } finally {
                 this.isApplying = false;
             }
@@ -114,7 +114,7 @@ createApp({
                 this.closeModal();
                 setTimeout(() => { this.showSuccessNotification = false; }, 3000);
             } catch (error) {
-                showToast(error.message || 'Failed to submit application.', 'error');
+                alert(error.message || 'Failed to submit application.');
             } finally {
                 this.isApplying = false;
             }

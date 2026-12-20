@@ -3,50 +3,6 @@ const UPLOADS_BASE = `${API}/api/uploads`;
 const JOB_UPLOADS_BASE = `${API}/api/job-uploads`;
 const APP_UPLOADS_BASE = `${API}/api/app-uploads`;
 
-// ========== SHARED JOB CATEGORIES (MR-07) ==========
-// One list used by the provider "post a job" form and by the browse filters.
-// Jobs saved before this change carry older names, so every value is mapped to
-// its canonical category before comparison (see LEGACY_CATEGORY_ALIASES).
-const JOB_CATEGORIES = [
-    'Accounting',
-    'Sales',
-    'Software Development',
-    'Marketing',
-    'Design',
-    'Finance',
-    'Engineering',
-    'Healthcare',
-    'Architecture'
-];
-
-const LEGACY_CATEGORY_ALIASES = {
-    'accountant': 'Accounting',
-    'accounting': 'Accounting',
-    'sales': 'Sales',
-    'soft. dev': 'Software Development',
-    'soft dev': 'Software Development',
-    'development': 'Software Development',
-    'software': 'Software Development',
-    'software development': 'Software Development',
-    'marketing': 'Marketing',
-    'design': 'Design',
-    'finance': 'Finance',
-    'engineer': 'Engineering',
-    'engineering': 'Engineering',
-    'healthcare': 'Healthcare',
-    'architecture': 'Architecture'
-};
-
-const normalizeCategory = (value) => {
-    const text = String(value || '').trim();
-    if (!text) return '';
-    return LEGACY_CATEGORY_ALIASES[text.toLowerCase()] || text;
-};
-
-const categoryMatches = (jobCategory, selectedCategory) => {
-    return normalizeCategory(jobCategory) === normalizeCategory(selectedCategory);
-};
-
 const resolveUploadUrl = (path) => {
     if (!path) return null;
     if (path.startsWith('data:') || path.startsWith('blob:')) {
@@ -168,9 +124,7 @@ const JobModel = {
     async delete(id) {
         const response = await fetch(`${API}/api/jobs/${id}`, { method: 'DELETE' });
         if (!response.ok) throw new Error('Failed to delete job');
-        // A successful delete answers 204 No Content, so there is no JSON body.
-        if (response.status === 204) return { success: true };
-        try { return await response.json(); } catch (e) { return { success: true }; }
+        return response.json();
     }
 };
 

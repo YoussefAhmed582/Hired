@@ -60,6 +60,7 @@ const app = createApp({
                 // Fetch jobs using the JobModel
                 this.jobs = await JobModel.getAll();
 
+                console.log("Jobs loaded via MVC Model");
             } catch (err) {
                 this.error = "Could not load jobs.";
             } finally {
@@ -128,7 +129,7 @@ const app = createApp({
                 this.closeModal();
                 setTimeout(() => this.showSuccessNotification = false, 3000);
             } catch (error) {
-                showToast(error.message || 'Failed to submit application.', 'error');
+                alert(error.message || 'Failed to submit application.');
             } finally {
                 this.isApplying = false;
             }
@@ -152,7 +153,7 @@ const app = createApp({
                 this.closeModal();
                 setTimeout(() => this.showSuccessNotification = false, 3000);
             } catch (error) {
-                showToast(error.message || 'Failed to submit application.', 'error');
+                alert(error.message || 'Failed to submit application.');
             } finally {
                 this.isApplying = false;
             }
