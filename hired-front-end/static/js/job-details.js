@@ -46,18 +46,15 @@ createApp({
         try {
             // MVC Step 1: Get Job Details from Model
             this.job = await JobModel.getById(jobId);
-            console.log("Job Details loaded:", this.job);
 
             // MVC Step 2: Get Similar Jobs from Model
             // (The Model now handles the specific API endpoint logic)
             this.similarJobs = await JobModel.getSimilar(jobId);
-            console.log("Similar Jobs loaded:", this.similarJobs);
 
             // 3. Check Wishlist (Local Storage logic)
             this.checkWishlistStatus(jobId);
 
         } catch (error) {
-            console.error("Error loading job details:", error);
             this.error = "Job not found or API is down.";
         } finally {
             this.loading = false;
@@ -68,9 +65,8 @@ createApp({
         async fetchSimilarJobs(currentId) {
             try {
                 this.similarJobs = await JobModel.getSimilar(currentId);
-                console.log("Similar Jobs from API:", this.similarJobs);
             } catch (err) {
-                console.warn("Could not load similar jobs", err);
+                this.similarJobs = [];
             }
         },
 
@@ -81,8 +77,7 @@ createApp({
                 this.isCopied = true;
                 setTimeout(() => { this.isCopied = false; }, 1250);
             } catch (err) {
-                console.error('Failed to copy: ', err);
-                alert("Could not copy link automatically.");
+                showToast("Could not copy the link automatically. Copy it from the address bar instead.", 'error');
             }
         },
 
@@ -152,7 +147,7 @@ createApp({
                 this.closeModal();
                 setTimeout(() => this.showSuccessNotification = false, 3000);
             } catch (error) {
-                alert(error.message || 'Failed to submit application.');
+                showToast(error.message || 'Failed to submit application.', 'error');
             } finally {
                 this.isApplying = false;
             }
@@ -168,7 +163,7 @@ createApp({
                 this.closeModal();
                 setTimeout(() => this.showSuccessNotification = false, 3000);
             } catch (error) {
-                alert(error.message || 'Failed to submit application.');
+                showToast(error.message || 'Failed to submit application.', 'error');
             } finally {
                 this.isApplying = false;
             }

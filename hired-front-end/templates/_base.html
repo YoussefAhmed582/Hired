@@ -5,9 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Hired{% endblock %}</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins">
+    <link rel="stylesheet" href="../static/css/fonts.css">
     <link rel="stylesheet" href="../static/css/style.css">
-    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="../static/vendor/vue.global.prod.js"></script>
+    <script src="../static/js/ui.js"></script>
     <script src="../static/js/nav-control.js"></script>
 </head>
 
@@ -15,7 +16,12 @@
     <nav class="navbar">
         <a class="logo" href="/">Hired</a>
 
-        <div class="nav-content">
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation"
+            aria-expanded="false" aria-controls="nav-content">
+            <span></span><span></span><span></span>
+        </button>
+
+        <div class="nav-content" id="nav-content">
 
             <ul class="nav-links">
                 <li id="browse-jobs-link"><a href="/browse-jobs">Browse Jobs</a></li>
@@ -128,6 +134,25 @@
                         if (browseJobsLink) browseJobsLink.style.display = 'block';
                         if (dashboardLink) dashboardLink.style.display = 'none';
                     }
+                });
+
+                // MOBILE NAVIGATION TOGGLE (MR-05)
+                document.addEventListener("DOMContentLoaded", function () {
+                    const toggle = document.getElementById('nav-toggle');
+                    const navbar = document.querySelector('.navbar');
+                    if (!toggle || !navbar) return;
+
+                    toggle.addEventListener('click', function () {
+                        const open = navbar.classList.toggle('nav-open');
+                        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+                    });
+
+                    document.querySelectorAll('.nav-content a').forEach(function (link) {
+                        link.addEventListener('click', function () {
+                            navbar.classList.remove('nav-open');
+                            toggle.setAttribute('aria-expanded', 'false');
+                        });
+                    });
                 });
 
                 // LOGOUT FUNCTION - Clear all localStorage

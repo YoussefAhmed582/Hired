@@ -33,8 +33,16 @@
                     <label class="checkbox-label">
                         <input type="checkbox" v-model="rememberMe"> Remember me
                     </label>
-                    <a href="#" class="forgot-link">Forgot Password?</a>
+                    <!-- MR-08: was a dead href="#" link; it now explains what a locked-out user can do -->
+                    <button type="button" class="forgot-link forgot-button"
+                        aria-controls="recovery-note" :aria-expanded="showRecoveryHelp ? 'true' : 'false'"
+                        @click="showRecoveryHelp = !showRecoveryHelp">Forgot Password?</button>
                 </div>
+
+                <p v-if="showRecoveryHelp" id="recovery-note" class="recovery-note" role="status">
+                    Password recovery is not automated in this version of Hired. Ask the Hired team
+                    (the account administrator) to reset the password for your email address, then sign in again.
+                </p>
 
                 <button type="submit" class="btn btn-login-action" :disabled="isLoading">
                     <span v-if="isLoading">Signing in...</span>

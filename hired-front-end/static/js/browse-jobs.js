@@ -22,6 +22,9 @@ createApp({
             page: 1,
             pageSize: 12,
 
+            // MR-07: categories come from the shared list in model.js
+            categories: JOB_CATEGORIES,
+
             // Modal & Notification States
             showApplyModal: false,
             selectedJobForApp: null,
@@ -74,7 +77,8 @@ createApp({
 
                 const matchesWorkplace = this.filters.type.length === 0 || this.filters.type.includes(jobType);
                 const matchesCity = this.filters.city.length === 0 || this.filters.city.some(city => job.location.includes(city));
-                const matchesCategory = this.filters.category.length === 0 || this.filters.category.some(cat => job.category === cat || job.category.includes(cat));
+                // MR-07: compare canonical categories so older job records still match
+                const matchesCategory = this.filters.category.length === 0 || this.filters.category.some(cat => categoryMatches(job.category, cat));
                 const matchesCompany = this.filters.company.length === 0 || this.filters.company.includes(job.company);
 
                 return matchesWorkplace && matchesCity && matchesCategory && matchesCompany;
@@ -128,11 +132,9 @@ createApp({
                 // MVC: Ask the Model for data
                 this.allJobs = await JobModel.getAll();
 
-                // Debugging
-                console.log("Browse Jobs loaded via Model:", this.jobs);
             } catch (err) {
-                console.error(err);
-                this.error = "Could not load jobs.";
+                this.errorMessage = "Could not load jobs. Please refresh the page.";
+                showToast(this.errorMessage, 'error');
             } finally {
                 this.isLoading = false;
             }
@@ -248,7 +250,8 @@ createApp({
                 this.showSuccessNotification = true;
                 setTimeout(() => { this.showSuccessNotification = false; }, 3000);
             } else {
-                alert(response.message);
+                // MR-08: non-blocking feedback instead of window.alert
+                showToast(response.message, 'error');
             }
         },
         scrollToTop() {

@@ -99,12 +99,10 @@
             <div class="filter-group">
                 <label>Job Category</label>
                 <div class="checkbox-group">
-                    <label><input type="checkbox" value="Accountant" v-model="filters.category"> Accounting</label>
-                    <label><input type="checkbox" value="Sales" v-model="filters.category"> Sales</label>
-                    <label><input type="checkbox" value="Development" v-model="filters.category"> Soft. Dev</label>
-                    <label><input type="checkbox" value="Marketing" v-model="filters.category"> Marketing</label>
-                    <label><input type="checkbox" value="Architecture" v-model="filters.category"> Architecture</label>
-                    <label><input type="checkbox" value="Engineer" v-model="filters.category"> Engineering</label>
+                    <!-- MR-07: one shared category list (model.js) for filters and job posting -->
+                    <label v-for="category in categories" :key="category">
+                        <input type="checkbox" :value="category" v-model="filters.category"> [[ category ]]
+                    </label>
                 </div>
             </div>
         </div>

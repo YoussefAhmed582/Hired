@@ -22,39 +22,39 @@ app.include_router(api_router)
 
 @app.get("/", response_class=HTMLResponse)
 async def index(request: Request):
-    return templates.TemplateResponse("index.html", {"request": request})
+    return templates.TemplateResponse(request, "index.html", {})
 
 @app.get("/login", response_class=HTMLResponse)
 async def login_page(request: Request):
-    return templates.TemplateResponse("login.html", {"request": request})
+    return templates.TemplateResponse(request, "login.html", {})
 
 @app.get("/signup", response_class=HTMLResponse)
 async def signup_page(request: Request):
-    return templates.TemplateResponse("signup.html", {"request": request})
+    return templates.TemplateResponse(request, "signup.html", {})
 
 @app.get("/profile", response_class=HTMLResponse)
 async def profile_page(request: Request):
-    return templates.TemplateResponse("profile.html", {"request": request})
+    return templates.TemplateResponse(request, "profile.html", {})
 
 @app.get("/browse-jobs", response_class=HTMLResponse)
 async def browse_jobs_page(request: Request):
-    return templates.TemplateResponse("browse-jobs.html", {"request": request})
+    return templates.TemplateResponse(request, "browse-jobs.html", {})
 
 @app.get("/job-details", response_class=HTMLResponse)
 async def job_details_page(request: Request):
-    return templates.TemplateResponse("job-details.html", {"request": request})
+    return templates.TemplateResponse(request, "job-details.html", {})
 
 @app.get("/dashboard", response_class=HTMLResponse)
 async def dashboard_page(request: Request):
-    return templates.TemplateResponse("dashboard.html", {"request": request})
+    return templates.TemplateResponse(request, "dashboard.html", {})
 
 @app.get("/wishlist", response_class=HTMLResponse)
 async def wishlist_page(request: Request):
-    return templates.TemplateResponse("wishlist.html", {"request": request})
+    return templates.TemplateResponse(request, "wishlist.html", {})
 
 @app.get("/about-us", response_class=HTMLResponse)
 async def about_page(request: Request):
-    return templates.TemplateResponse("about-us.html", {"request": request})
+    return templates.TemplateResponse(request, "about-us.html", {})
 
 # Health check
 @app.get("/health")
